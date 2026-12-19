@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>心理實驗法期末複習講義｜Ch 5、6、7、17＋實作二 完整考前版</title>
+  <style>
+    :root {
+      --bg-paper: #FAF8F4;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3EFE6;
+      --ink-main: #1F1D1A;
+      --ink-muted: #5B564E;
+      --border-warm: #E4DDD0;
+      --border-strong: #C9BFA9;
+
+      /* Restrained Academic Palette (No violet/neon) */
+      --synth: #8C6223;
+      --synth-soft: #FAF4E8;
+      --synth-border: #E4D0AB;
+
+      --ch5: #9A4A2E;
+      --ch5-soft: #FBF2EE;
+      --ch5-border: #E8C5B8;
+
+      --ch6: #2B6852;
+      --ch6-soft: #EEF6F2;
+      --ch6-border: #B8DACB;
+
+      --ch7: #2A4B7C;
+      --ch7-soft: #EEF3FA;
+      --ch7-border: #BCCDE6;
+
+      --ch17: #3E5C5E;
+      --ch17-soft: #EFF5F5;
+      --ch17-border: #BDCECF;
+
+      --danger-soft: #FDF1F0;
+      --danger-ink: #8E2C24;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-card: 0 2px 10px rgba(31, 29, 26, 0.04);
+      --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", "Times New Roman", serif;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-paper);
+      color: var(--ink-main);
+      font-family: var(--font-sans);
+      line-height: 1.76;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 1000;
+      background: var(--ink-main);
+      color: #FFFFFF;
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+
+    :focus-visible {
+      outline: 2.5px solid var(--ch7);
+      outline-offset: 2px;
+    }
+
+    /* Sticky Top Toolbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 248, 244, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 0.65rem 1.25rem;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand-mini {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+    }
+    .brand-mini strong {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+    }
+    .brand-mini span {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink-main);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 36px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover { background: var(--bg-subtle); border-color: var(--ink-muted); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--ink-main);
+      color: #FFFFFF;
+      border-color: var(--ink-main);
+    }
+    .btn-primary:hover { background: #35312C; border-color: #35312C; }
+    .btn[aria-pressed="true"] {
+      background: var(--synth-soft);
+      border-color: var(--synth);
+      color: var(--synth);
+    }
+
+    /* Two-column Layout */
+    .layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.65rem 1.25rem 4rem;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 2.1rem;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .toc {
+      position: sticky;
+      top: 4.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 1.05rem 0.95rem;
+      box-shadow: var(--shadow-card);
+      max-height: calc(100vh - 5.5rem);
+      overflow-y: auto;
+    }
+    .toc-title {
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      margin: 0 0 0.65rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border-warm);
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .toc-group { margin-top: 0.45rem; }
+    .toc-group:first-child { margin-top: 0; }
+    .toc-link {
+      display: block;
+      text-decoration: none;
+      color: var(--ink-main);
+      font-size: 0.85rem;
+      padding: 0.28rem 0.5rem;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid transparent;
+      transition: background-color 0.15s ease;
+    }
+    .toc-link:hover { background: var(--bg-subtle); }
+    .toc-link.is-head { font-weight: 700; }
+    .toc-link.is-sub {
+      padding-left: 0.95rem;
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+    }
+    .t-synth { border-left-color: var(--synth); }
+    .t-ch5 { border-left-color: var(--ch5); }
+    .t-ch6 { border-left-color: var(--ch6); }
+    .t-ch7 { border-left-color: var(--ch7); }
+    .t-ch17 { border-left-color: var(--ch17); }
+
+    /* Main Column */
+    .doc { max-width: 860px; min-width: 0; }
+
+    /* Cover Hero */
+    .hero-sheet {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-top: 5px solid var(--ink-main);
+      border-radius: var(--radius-lg);
+      padding: 2rem 2.15rem 1.75rem;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 1.85rem;
+    }
+    .hero-kicker {
+      font-size: 0.79rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--synth);
+      margin-bottom: 0.45rem;
+    }
+    .hero-sheet h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      line-height: 1.28;
+      margin: 0 0 0.7rem;
+    }
+    .hero-lead {
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.2rem;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .pill {
+      font-size: 0.79rem;
+      font-weight: 600;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-warm);
+      background: var(--bg-subtle);
+      color: var(--ink-main);
+    }
+    .p-ch5 { background: var(--ch5-soft); border-color: var(--ch5-border); color: var(--ch5); }
+    .p-ch6 { background: var(--ch6-soft); border-color: var(--ch6-border); color: var(--ch6); }
+    .p-ch7 { background: var(--ch7-soft); border-color: var(--ch7-border); color: var(--ch7); }
+    .p-ch17 { background: var(--ch17-soft); border-color: var(--ch17-border); color: var(--ch17); }
+    .p-synth { background: var(--synth-soft); border-color: var(--synth-border); color: var(--synth); }
+
+    /* Unit Banner */
+    .unit-section { margin-top: 2.35rem; }
+    .unit-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-left-width: 6px;
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.45rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-card);
+    }
+    .u-synth { border-left-color: var(--synth); background: linear-gradient(to right, var(--synth-soft), #FFFFFF 42%); }
+    .u-ch5 { border-left-color: var(--ch5); background: linear-gradient(to right, var(--ch5-soft), #FFFFFF 42%); }
+    .u-ch6 { border-left-color: var(--ch6); background: linear-gradient(to right, var(--ch6-soft), #FFFFFF 42%); }
+    .u-ch7 { border-left-color: var(--ch7); background: linear-gradient(to right, var(--ch7-soft), #FFFFFF 42%); }
+    .u-ch17 { border-left-color: var(--ch17); background: linear-gradient(to right, var(--ch17-soft), #FFFFFF 42%); }
+
+    .unit-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+    .u-synth .unit-tag { color: var(--synth); }
+    .u-ch5 .unit-tag { color: var(--ch5); }
+    .u-ch6 .unit-tag { color: var(--ch6); }
+    .u-ch7 .unit-tag { color: var(--ch7); }
+    .u-ch17 .unit-tag { color: var(--ch17); }
+
+    .unit-banner h2 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      margin: 0 0 0.25rem;
+      line-height: 1.32;
+    }
+    .unit-banner p { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.55rem;
+      margin-bottom: 1.2rem;
+      box-shadow: var(--shadow-card);
+    }
+    .card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      margin: 0 0 0.7rem;
+      padding-bottom: 0.42rem;
+      border-bottom: 1px solid var(--border-warm);
+      line-height: 1.4;
+    }
+    .card h4 { font-size: 0.99rem; margin: 1rem 0 0.4rem; color: var(--ink-main); }
+    .card p { margin: 0.4rem 0 0.7rem; }
+    .card ul, .card ol { margin: 0.35rem 0 0.75rem; padding-left: 1.35rem; }
+    .card li { margin-bottom: 0.34rem; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      background: var(--bg-subtle);
+      padding: 0.08rem 0.32rem;
+      border-radius: 4px;
+    }
+
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1.05rem;
+      margin: 0.85rem 0;
+      border: 1px solid var(--border-warm);
+      background: var(--bg-subtle);
+      font-size: 0.93rem;
+    }
+    .callout strong.c-title { display: block; margin-bottom: 0.22rem; font-size: 0.9rem; }
+    .c-synth { background: var(--synth-soft); border-color: var(--synth-border); }
+    .c-ch5 { background: var(--ch5-soft); border-color: var(--ch5-border); }
+    .c-ch6 { background: var(--ch6-soft); border-color: var(--ch6-border); }
+    .c-ch7 { background: var(--ch7-soft); border-color: var(--ch7-border); }
+    .c-ch17 { background: var(--ch17-soft); border-color: var(--ch17-border); }
+    .c-warn { background: var(--danger-soft); border-color: #E7BFBB; }
+    .c-warn strong.c-title { color: var(--danger-ink); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 0.7rem 0;
+    }
+    .mini-box {
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 0.95rem;
+      background: #FCFBF8;
+    }
+    .mini-box h4 { margin: 0 0 0.32rem; font-size: 0.95rem; }
+    .mini-box p, .mini-box ul { font-size: 0.9rem; margin-bottom: 0.2rem; }
+
+    /* Cloze Recitation Mask */
+    .cloze {
+      font-weight: 700;
+      border-bottom: 1.5px dashed var(--border-strong);
+      padding: 0 0.14rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    body.mask-active .cloze:not(.revealed) {
+      background-color: #DED7C8;
+      color: transparent;
+      border-bottom-color: transparent;
+      user-select: none;
+    }
+    body.mask-active .cloze.revealed {
+      background-color: var(--synth-soft);
+      color: var(--ink-main);
+      border-bottom-color: var(--synth);
+    }
+
+    /* Responsive Data Tables (Zero unnecessary desktop overflow) */
+    .table-wrapper {
+      overflow-x: auto;
+      max-inline-size: 100%;
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-sm);
+      margin: 0.85rem 0;
+      background: var(--bg-card);
+      container-type: inline-size;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.88rem;
+      line-height: 1.52;
+    }
+    caption {
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      padding: 0.58rem 0.78rem;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-warm);
+    }
+    thead th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: #F4EFE5;
+      color: var(--ink-main);
+      font-weight: 700;
+      text-align: left;
+      padding: 0.58rem 0.68rem;
+      border-bottom: 2px solid var(--border-strong);
+      border-right: 1px solid var(--border-warm);
+      white-space: normal;
+    }
+    thead th:last-child { border-right: none; }
+    tbody th {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.58rem 0.68rem;
+      background: #FAF8F3;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-warm);
+      border-right: 1px solid var(--border-warm);
+      min-width: 86px;
+    }
+    tbody td {
+      vertical-align: top;
+      padding: 0.58rem 0.68rem;
+      border-bottom: 1px solid var(--border-warm);
+      border-right: 1px solid var(--border-warm);
+      min-width: 100px;
+    }
+    tbody td:last-child { border-right: none; }
+    tbody tr:last-child th,
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: #FCFBF7; }
+
+    /* Diagrams */
+    .diagram-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 1.05rem 1.2rem;
+      margin: 0.95rem 0 1.2rem;
+      box-shadow: var(--shadow-card);
+    }
+    .diagram-title {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 0 0 0.6rem;
+      color: var(--ink-main);
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    /* Q&A Accordions (No heading inside summary) */
+    .qa-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin: 1.2rem 0 0.8rem;
+    }
+    .qa-header-bar h3 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      margin: 0;
+    }
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+    .qa-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .qa-item summary {
+      list-style: none;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.88rem 1.08rem;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.48;
+      background: var(--bg-card);
+      transition: background-color 0.15s ease;
+    }
+    .qa-item summary::-webkit-details-marker { display: none; }
+    .qa-item summary::before {
+      content: "";
+      inline-size: 0.56rem;
+      block-size: 0.56rem;
+      flex-shrink: 0;
+      margin-top: 0.44rem;
+      border-right: 2px solid var(--ink-muted);
+      border-bottom: 2px solid var(--ink-muted);
+      transform: rotate(-45deg);
+      transition: transform 0.2s ease;
+    }
+    .qa-item[open] > summary {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-warm);
+    }
+    .qa-item[open] > summary::before { transform: rotate(45deg); }
+    .qa-item summary:hover { background: #F6F2EA; }
+
+    .qa-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .qb-ch5 { background: var(--ch5-soft); color: var(--ch5); border: 1px solid var(--ch5-border); }
+    .qb-ch6 { background: var(--ch6-soft); color: var(--ch6); border: 1px solid var(--ch6-border); }
+    .qb-ch7 { background: var(--ch7-soft); color: var(--ch7); border: 1px solid var(--ch7-border); }
+    .qb-ch17 { background: var(--ch17-soft); color: var(--ch17); border: 1px solid var(--ch17-border); }
+    .qb-synth { background: var(--synth-soft); color: var(--synth); border: 1px solid var(--synth-border); }
+
+    .qa-body { padding: 0.95rem 1.2rem 1.05rem; font-size: 0.93rem; }
+    .qa-body p { margin: 0.35rem 0 0.6rem; }
+    .qa-body ol, .qa-body ul { margin: 0.3rem 0 0.6rem; padding-left: 1.35rem; }
+
+    .doc-footer {
+      margin-top: 2.75rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-warm);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; gap: 1.1rem; padding-top: 1rem; }
+      .toc { position: static; max-height: none; }
+      .toc-list { flex-direction: row; flex-wrap: wrap; gap: 0.35rem; }
+      .toc-group { margin-top: 0; display: contents; }
+      .toc-link.is-sub { display: none; }
+      .toc-link.is-head {
+        border: 1px solid var(--border-warm);
+        border-left-width: 3px;
+        background: var(--bg-paper);
+        padding: 0.32rem 0.6rem;
+      }
+    }
+    @media (max-width: 680px) {
+      .hero-sheet { padding: 1.3rem 1.15rem; }
+      .card { padding: 1.1rem 1rem; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .topbar { padding: 0.55rem 0.85rem; }
+    }
+
+    /* Print / GoodNotes A4 PDF Optimization */
+    @page { size: A4; margin: 13mm 13mm 15mm 13mm; }
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body { background: #FFFFFF !important; color: #111111 !important; font-size: 9.8pt; line-height: 1.54; }
+      .topbar, .toc, .no-print { display: none !important; }
+      .layout { display: block; max-width: 100%; padding: 0; margin: 0; }
+      .doc { max-width: 100%; }
+      .hero-sheet, .unit-banner, .card, .diagram-box, .qa-item {
+        box-shadow: none !important;
+        border-color: #CFC8BA !important;
+      }
+      .unit-section.page-break { break-before: page; page-break-before: always; }
+      .unit-banner, .diagram-box, .callout, .mini-box, .qa-item, tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .card h3 { break-after: avoid; page-break-after: avoid; }
+      body.mask-active .cloze:not(.revealed) {
+        background: transparent !important;
+        color: #111111 !important;
+        border-bottom: 1px solid #999999 !important;
+      }
+      .table-wrapper { overflow: visible !important; }
+      thead th { position: static !important; }
+      table { font-size: 8.5pt; }
+      tbody th, tbody td { min-width: 0; padding: 0.38rem 0.45rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要筆記內容</a>
+
+  <header class="topbar no-print" role="banner">
+    <div class="topbar-inner">
+      <div class="brand-mini">
+        <strong>心理實驗法期末複習講義</strong>
+        <span>Ch 5 × Ch 6 × Ch 7 × Ch 17＋實作二</span>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn" id="btn-toggle-mask" aria-pressed="false">開啟背誦遮罩</button>
+        <button type="button" class="btn" id="btn-toggle-all-qa" aria-expanded="false">展開全部擬答</button>
+        <button type="button" class="btn btn-primary" id="btn-print">列印 / 存成 PDF (GoodNotes)</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="toc no-print" aria-label="筆記章節目錄">
+      <p class="toc-title">章節導覽</p>
+      <ul class="toc-list">
+        <li class="toc-group">
+          <a class="toc-link is-head t-synth" href="#part-0">Part 0｜總覽與混淆對照</a>
+          <a class="toc-link is-sub" href="#confuse-table">5 大必考混淆表</a>
+        </li>
+        <li class="toc-group">
+          <a class="toc-link is-head t-ch5" href="#part-1">Part 1｜Ch 5 測量與抽樣</a>
+          <a class="toc-link is-sub" href="#ch5-scales">NOIR 四大測量尺度</a>
+          <a class="toc-link is-sub" href="#ch5-rv">信度與效度證據</a>
+          <a class="toc-link is-sub" href="#ch5-sampling">抽樣方法與樣本數</a>
+          <a class="toc-link is-sub" href="#ch5-qual">質性抽樣 8 類型</a>
+        </li>
+        <li class="toc-group">
+          <a class="toc-link is-head t-ch6" href="#part-2">Part 2｜Ch 6 研究效度</a>
+          <a class="toc-link is-sub" href="#ch6-four">Shadish 四大效度</a>
+          <a class="toc-link is-sub" href="#ch6-construct">建構效度與漢斯</a>
+          <a class="toc-link is-sub" href="#ch6-internal">內部效度威脅總表</a>
+          <a class="toc-link is-sub" href="#ch6-external">外部效度與權衡</a>
+        </li>
+        <li class="toc-group">
+          <a class="toc-link is-head t-ch7" href="#part-3">Part 3｜Ch 7 控制技術</a>
+          <a class="toc-link is-sub" href="#ch7-before">事前 4 大控制法</a>
+          <a class="toc-link is-sub" href="#ch7-during">平衡法、盲法與自動化</a>
+        </li>
+        <li class="toc-group">
+          <a class="toc-link is-head t-ch17" href="#part-4">Part 4｜Ch 17 APA 報告</a>
+          <a class="toc-link is-sub" href="#ch17-order">手稿頁序與內容規範</a>
+          <a class="toc-link is-sub" href="#ch17-style">語言、縮寫與標題</a>
+          <a class="toc-link is-sub" href="#ch17-submit">審查與發表／實作二</a>
+        </li>
+        <li class="toc-group">
+          <a class="toc-link is-head t-synth" href="#part-5">Part 5｜實戰題庫 (20 題)</a>
+          <a class="toc-link is-sub" href="#qa-short">名詞與簡答 (10 題)</a>
+          <a class="toc-link is-sub" href="#qa-essay">情境與申論 (10 題)</a>
+        </li>
+      </ul>
+    </nav>
+
+    <main id="main-content" class="doc">
+      <section class="hero-sheet">
+        <div class="hero-kicker">EXPERIMENTAL PSYCHOLOGY FINALS REVIEW · PEARSON 13TH ED.</div>
+        <h1>心理實驗法期末複習講義：完整考前版</h1>
+        <p class="hero-lead">
+          完整消化 278 頁課程投影片（Ch 5、Ch 6、Ch 7、Ch 17 與實作二），依「實際研究流程」重組知識脈絡，保留所有表格、統計數值、經典實驗案例與 20 題情境／申論擬答。支援背誦遮罩與 A4 PDF 列印匯入 GoodNotes。
+        </p>
+        <div class="pill-row">
+          <span class="pill p-ch5">Ch 5｜測量與抽樣 (P1–81)</span>
+          <span class="pill p-ch6">Ch 6｜研究效度 (P82–138)</span>
+          <span class="pill p-ch7">Ch 7｜控制技術 (P239–268)</span>
+          <span class="pill p-ch17">Ch 17 &amp; 實作二｜APA 報告 (P139–238, 269–278)</span>
+          <span class="pill p-synth">20 題精選簡答與情境題</span>
+        </div>
+      </section>
+
+      <!-- ==================== PART 0 ==================== -->
+      <section id="part-0" class="unit-section">
+        <div class="unit-banner u-synth">
+          <div class="unit-tag">Part 0 · Research Roadmap &amp; Key Distinctions</div>
+          <h2>全範圍邏輯地圖與 5 大必考易混淆對照</h2>
+          <p>先用一張表打通最容易搞混的五對核心概念，避免選擇題與情境判斷失分。</p>
+        </div>
+
+        <article id="confuse-table" class="card">
+          <h3>5 大高頻混淆速查對照表</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-confuse">
+            <table>
+              <caption id="cap-confuse">心實期末考五大最常考混淆概念比較</caption>
+              <thead>
+                <tr>
+                  <th scope="col">易混淆組別</th>
+                  <th scope="col">A 概念核心</th>
+                  <th scope="col">B 概念核心</th>
+                  <th scope="col">考場一眼分辨口訣</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">信度 vs. 效度</th>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">信度（Reliability）</span>：分數一致性或穩定性</td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">效度（Validity）</span>：是否測到目標建構與推論正確性</td>
+                  <td>信度看穩不穩、效度看準不準；有效度必有一定信度，有信度不保證有效度</td>
+                </tr>
+                <tr>
+                  <th scope="row">隨機抽樣 vs. 隨機分派</th>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">隨機抽樣（Random Selection）</span>：從母群依 EPSEM 選樣本</td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">隨機分派（Random Assignment）</span>：把樣本隨機分到各實驗組</td>
+                  <td>抽樣管「外部效度」（推回母群）；分派管「內部效度」（組間等值談因果）</td>
+                </tr>
+                <tr>
+                  <th scope="row">內部效度 vs. 外部效度</th>
+                  <td>內部效度：IV 與 DV 是否具因果關係</td>
+                  <td>外部效度：結果能否類推至其他人、情境、時間</td>
+                  <td>內部看因果真不真，外部看結果廣不廣；兩者常呈反向權衡</td>
+                </tr>
+                <tr>
+                  <th scope="row">干擾變項 vs. 混淆變項</th>
+                  <td>干擾變項：可能影響 DV 的額外變項</td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">混淆變項（Confound）</span>：與 IV 系統性同時變動且影響 DV</td>
+                  <td>維持各組相同（Constancy）就無害；跟 IV 綁一起變動才是混淆</td>
+                </tr>
+                <tr>
+                  <th scope="row">事前控制 vs. 事中控制</th>
+                  <td>開始前：隨機分派、配對、納入設計、統計控制</td>
+                  <td>進行中：平衡法、盲法、自動化、標準化</td>
+                  <td>事前控制管「人一開始一不一樣」；事中控制管「過程待遇一不一樣」</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== PART 1: CH 5 ==================== -->
+      <section id="part-1" class="unit-section page-break">
+        <div class="unit-banner u-ch5">
+          <div class="unit-tag">Part 1 · Chapter 5 (PDF P1–81)</div>
+          <h2>變項測量與抽樣（Measuring Variables and Sampling）</h2>
+          <p>決定怎麼把抽象概念變成可靠分數（NOIR、信度、效度），以及怎麼從母群取得具代表性的樣本。</p>
+        </div>
+
+        <article id="ch5-scales" class="card">
+          <h3>5.1 測量與 Stevens（1946）四大測量尺度（Table 5.1）</h3>
+          <p><strong>測量（Measurement）</strong>是依據一套規則把符號或數字指派給事物。口訣 <strong>NOIR</strong>（法語「黑色」），量化程度由低至高遞進累積：</p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-noir">
+            <table>
+              <caption id="cap-noir">Stevens 四大測量尺度特性與投影片實例</caption>
+              <thead>
+                <tr>
+                  <th scope="col">尺度</th>
+                  <th scope="col">累積特性</th>
+                  <th scope="col">數字意義重點</th>
+                  <th scope="col">投影片實例</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Nominal<br>名義尺度</th>
+                  <td>命名、分類（非量化）</td>
+                  <td>數字僅為代號標記（如 1=心理系、2=工程）</td>
+                  <td>性別、婚姻狀態、記憶策略、人格類型、治療類型、實驗組/控制組</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ordinal<br>次序尺度</th>
+                  <td>分類＋排序（Rank order）</td>
+                  <td>知高低但不知相鄰間距是否相等（第 1–2 名 ≠ 2–3 名）</td>
+                  <td>馬拉松名次、社經地位（低中高）、治療需求排序、等第成績（A–F）</td>
+                </tr>
+                <tr>
+                  <th scope="row">Interval<br>等距尺度</th>
+                  <td>分類＋排序＋相等間距</td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">無絕對零點</span>（15–25°F = 505–515°F，但不可說兩倍）</td>
+                  <td>攝氏溫度（°C）、華氏溫度（°F）、IQ 分數、西元年份</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ratio<br>比率尺度</th>
+                  <td>分類＋排序＋等距＋<span class="cloze" tabindex="0" role="button" aria-pressed="false">絕對零點</span></td>
+                  <td>最高階完全量化；0 代表完全沒有（0 K 無熱量、0 元無收入）</td>
+                  <td>凱氏溫度（K）、反應時間、身高、體重、年收入、團體人數</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- SVG Diagram 1: Ch 5 NOIR Stairs + Reliability/Validity Target -->
+        <div class="diagram-box">
+          <div class="diagram-title">圖解 1｜NOIR 測量尺度量化階梯 &amp; 信度 vs. 效度靶心概念</div>
+          <svg viewBox="0 0 840 232" role="img" aria-label="左側展示 Nominal 到 Ratio 的遞進階梯，右側以三個靶心區分無信度無效度、有信度無效度與有信度有效度">
+            <!-- Left: NOIR Stairs -->
+            <rect x="14" y="12" width="415" height="208" rx="8" fill="#FBF2EE" stroke="#E8C5B8" />
+            <text x="221" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9A4A2E">Stevens NOIR 測量尺度（量化資訊遞進）</text>
+
+            <rect x="30" y="156" width="90" height="48" rx="5" fill="#FFFFFF" stroke="#E8C5B8" />
+            <text x="75" y="177" text-anchor="middle" font-size="11" font-weight="700" fill="#9A4A2E">Nominal</text>
+            <text x="75" y="193" text-anchor="middle" font-size="9.5" fill="#5B564E">分類命名</text>
+
+            <rect x="128" y="126" width="92" height="78" rx="5" fill="#FFFFFF" stroke="#D9A896" />
+            <text x="174" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#9A4A2E">Ordinal</text>
+            <text x="174" y="166" text-anchor="middle" font-size="9.5" fill="#5B564E">＋排序</text>
+            <text x="174" y="182" text-anchor="middle" font-size="9" fill="#5B564E">間距未知</text>
+
+            <rect x="228" y="92" width="94" height="112" rx="5" fill="#FFFFFF" stroke="#B9735B" />
+            <text x="275" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#9A4A2E">Interval</text>
+            <text x="275" y="135" text-anchor="middle" font-size="9.5" fill="#5B564E">＋等距</text>
+            <text x="275" y="152" text-anchor="middle" font-size="9" fill="#8E2C24">無絕對零點</text>
+            <text x="275" y="169" text-anchor="middle" font-size="9" fill="#5B564E">°C / IQ / 年</text>
+
+            <rect x="330" y="54" width="88" height="150" rx="5" fill="#9A4A2E" />
+            <text x="374" y="84" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Ratio</text>
+            <text x="374" y="104" text-anchor="middle" font-size="9.8" fill="#FBF2EE">＋絕對零點</text>
+            <text x="374" y="124" text-anchor="middle" font-size="9.2" fill="#FBF2EE">可比倍數</text>
+            <text x="374" y="144" text-anchor="middle" font-size="9" fill="#FBF2EE">反應時間 / 身高</text>
+            <text x="374" y="160" text-anchor="middle" font-size="9" fill="#FBF2EE">體重 / 收入 / K</text>
+
+            <!-- Right: Reliability vs Validity targets -->
+            <rect x="444" y="12" width="382" height="208" rx="8" fill="#FAF8F3" stroke="#E4DDD0" />
+            <text x="635" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F1D1A">信度（穩不穩）與效度（準不準）關係</text>
+
+            <!-- Target 1 -->
+            <circle cx="514" cy="108" r="40" fill="#FFFFFF" stroke="#C9BFA9" stroke-width="1.5" />
+            <circle cx="514" cy="108" r="24" fill="none" stroke="#C9BFA9" stroke-width="1.5" />
+            <circle cx="514" cy="108" r="8" fill="#E8C5B8" />
+            <circle cx="493" cy="88" r="3.5" fill="#8E2C24" />
+            <circle cx="536" cy="95" r="3.5" fill="#8E2C24" />
+            <circle cx="502" cy="130" r="3.5" fill="#8E2C24" />
+            <circle cx="532" cy="128" r="3.5" fill="#8E2C24" />
+            <text x="514" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8E2C24">低信度・低效度</text>
+            <text x="514" y="186" text-anchor="middle" font-size="9.2" fill="#5B564E">分數四散也不準</text>
+
+            <!-- Target 2 -->
+            <circle cx="635" cy="108" r="40" fill="#FFFFFF" stroke="#C9BFA9" stroke-width="1.5" />
+            <circle cx="635" cy="108" r="24" fill="none" stroke="#C9BFA9" stroke-width="1.5" />
+            <circle cx="635" cy="108" r="8" fill="#E8C5B8" />
+            <circle cx="656" cy="82" r="3.5" fill="#8C6223" />
+            <circle cx="662" cy="86" r="3.5" fill="#8C6223" />
+            <circle cx="654" cy="90" r="3.5" fill="#8C6223" />
+            <circle cx="660" cy="80" r="3.5" fill="#8C6223" />
+            <text x="635" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8C6223">高信度・低效度</text>
+            <text x="635" y="186" text-anchor="middle" font-size="9.2" fill="#5B564E">穩穩偏掉（系統偏差）</text>
+
+            <!-- Target 3 -->
+            <circle cx="756" cy="108" r="40" fill="#FFFFFF" stroke="#2B6852" stroke-width="1.5" />
+            <circle cx="756" cy="108" r="24" fill="none" stroke="#B8DACB" stroke-width="1.5" />
+            <circle cx="756" cy="108" r="8" fill="#B8DACB" />
+            <circle cx="753" cy="106" r="3.5" fill="#2B6852" />
+            <circle cx="758" cy="109" r="3.5" fill="#2B6852" />
+            <circle cx="755" cy="112" r="3.5" fill="#2B6852" />
+            <circle cx="759" cy="105" r="3.5" fill="#2B6852" />
+            <text x="756" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B6852">高信度・高效度</text>
+            <text x="756" y="186" text-anchor="middle" font-size="9.2" fill="#5B564E">又穩又準（理想）</text>
+
+            <text x="635" y="208" text-anchor="middle" font-size="10" fill="#5B564E">要有效度必須先有信度，但信度高不足以確保效度（如磅秤永遠多 5 公斤）</text>
+          </svg>
+        </div>
+
+        <article id="ch5-rv" class="card">
+          <h3>5.2 信度四大類型與效度三大證據（Table 5.2）</h3>
+          <h4>A. 信度（Reliability｜標準係數 ≥ .70）</h4>
+          <ul>
+            <li><strong>再測信度（Test–Retest）</strong>：同一群體隔段時間再測求相關；<strong>時間間隔越長，係數越低</strong>。</li>
+            <li><strong>複本信度（Equivalent-Forms）</strong>：同一建構兩份等值試卷（如 SAT、GRE、ACT）分數相關；成敗取決於兩卷是否真等值。</li>
+            <li><strong>內部一致性信度（Internal Consistency）</strong>：只需施測一次，最常用指標為 <span class="cloze" tabindex="0" role="button" aria-pressed="false">Cronbach's alpha（≥ .70）</span>；題數越多信度越高；若為<strong>多向度量表，須分開報告每個向度的 α</strong>（例：5 個建構報告 5 個 α）。</li>
+            <li><strong>評分者間信度（Interrater）</strong>：兩位以上評分者/裁判對 35 篇作文評分之相關；觀察法亦用<strong>觀察者間一致性（Interobserver agreement）</strong>百分比（如記錄暴力行為）。</li>
+          </ul>
+          <h4>B. 效度證據（Validity Evidence｜Messick, 1989；Table 5.2）</h4>
+          <p><strong>操作化（Operationalization）</strong>是把抽象建構（如憂鬱、婚姻衝突）轉化為具體測量程序（如 BDI-II &gt; 20、每月吵架次數）。所有效度類型都屬於<strong>建構效度</strong>的一環：</p>
+          <ul>
+            <li><strong>內容相關證據（Content）</strong>：由多位專家判斷題目是否充分代表建構；區辨<span class="cloze" tabindex="0" role="button" aria-pressed="false">表面效度（Face validity）</span>（第一眼「看起來」像不像）。</li>
+            <li><strong>內部結構證據（Internal Structure）</strong>：以<span class="cloze" tabindex="0" role="button" aria-pressed="false">因素分析（Factor analysis）</span>辨別單向度（例：Rosenberg 自尊量表 10 題）或多向度（例：Harter 自我知覺量表 5 向度）；同質性指標為題項與總分相關與 coefficient alpha。</li>
+            <li><strong>與其他變項關聯證據（Relations to Other Variables）</strong>：
+              <ul>
+                <li><strong>效標關聯（Criterion-related）</strong>：同時效度（Concurrent，同時測已知效標）vs. 預測效度（Predictive，預測未來表現）。</li>
+                <li><span class="cloze" tabindex="0" role="button" aria-pressed="false">聚斂效度（Convergent）</span>：與「相同建構」獨立量表高度相關。</li>
+                <li><span class="cloze" tabindex="0" role="button" aria-pressed="false">區辨效度（Discriminant）</span>：與「不同建構」量表不相關。</li>
+                <li><span class="cloze" tabindex="0" role="button" aria-pressed="false">已知群體效度（Known groups）</span>：已知差異群體得分確實不同（如心理系大四知識測驗高於大一）。</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="callout c-ch5">
+            <strong class="c-title">補充必記：常模與標準化測驗工具書</strong>
+            報告信效度所依據的參考群體稱為<strong>常模群體（Norming group）</strong>；查詢標準化測驗最權威的兩大工具書為 <strong>Mental Measurements Yearbook（MMY）</strong>與 <strong>Tests in Print（TIP）</strong>。
+          </div>
+        </article>
+
+        <article id="ch5-sampling" class="card">
+          <h3>5.3 抽樣方法（EPSEM vs. 非隨機）與建議樣本數（Table 5.3）</h3>
+          <p><strong>抽樣架構（Sampling frame）</strong>＝母群所有元素清單；<strong>統計量（Statistic）</strong>＝樣本數值；<strong>母數（Parameter）</strong>＝母群數值；<strong>抽樣誤差（Sampling error）</strong>＝兩者差值；<strong>EPSEM</strong>＝母群每人被抽中機率相等；<strong>近端相似性（Proximal similarity, Campbell）</strong>＝非隨機樣本僅能推論給特徵相似的對象。</p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-sampling">
+            <table>
+              <caption id="cap-sampling">心理學研究常用隨機與非隨機抽樣方法總表</caption>
+              <thead>
+                <tr>
+                  <th scope="col">方法</th>
+                  <th scope="col">類型 / EPSEM</th>
+                  <th scope="col">做法與核心重點</th>
+                  <th scope="col">實例 / 主要風險</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">簡單隨機<br>Simple Random</th>
+                  <td>隨機 / <strong>是</strong></td>
+                  <td>抽籤筒模式；不放回（without replacement）略更有效率</td>
+                  <td>randomizer.org 抽 APA 主席；需完整名單</td>
+                </tr>
+                <tr>
+                  <th scope="row">分層隨機<br>Stratified</th>
+                  <td>比例：<strong>是</strong><br>非比例：<strong>否</strong></td>
+                  <td>切互斥群體後各層隨機抽樣；比例效率略優於簡單隨機</td>
+                  <td>非比例用於<strong>過量抽樣小群體</strong>避免漏掉</td>
+                </tr>
+                <tr>
+                  <th scope="row">叢集隨機<br>Cluster</th>
+                  <td>隨機 / 大小近時<strong>是</strong></td>
+                  <td>抽集體單位：<strong>一階段</strong>全收；<strong>二階段</strong>各叢集再隨機抽</td>
+                  <td>抽 30 班各抽 10 人；省力但效率低於比例分層</td>
+                </tr>
+                <tr>
+                  <th scope="row">系統抽樣<br>Systematic</th>
+                  <td>隨機 / <strong>是</strong></td>
+                  <td>求間隔 <code>k = N/n</code>，隨機選起點後每第 k 個選一人</td>
+                  <td>風險：<span class="cloze" tabindex="0" role="button" aria-pressed="false">週期性（Periodicity）</span>循環偏差</td>
+                </tr>
+                <tr>
+                  <th scope="row">便利抽樣<br>Convenience</th>
+                  <td>非隨機 / <strong>否</strong></td>
+                  <td>招募容易取得、自願或方便接觸的對象</td>
+                  <td>普心受試者池（subject pool）；易偏差</td>
+                </tr>
+                <tr>
+                  <th scope="row">配額抽樣<br>Quota</th>
+                  <td>非隨機 / <strong>否</strong></td>
+                  <td>先定各組名額配額，再於組內便利招募</td>
+                  <td>心理、生物、教育、工程各 25 人</td>
+                </tr>
+                <tr>
+                  <th scope="row">立意抽樣<br>Purposive</th>
+                  <td>非隨機 / <strong>否</strong></td>
+                  <td>指定目標特徵條件，刻意尋找符合者</td>
+                  <td>14–17 歲確診 OCD 男女各 50 人</td>
+                </tr>
+                <tr>
+                  <th scope="row">滾雪球<br>Snowball</th>
+                  <td>非隨機 / <strong>否</strong></td>
+                  <td>請現有受試者推薦其他符合條件者</td>
+                  <td>適合<strong>難尋、無名單</strong>的隱藏母群（如政界影響者）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>建議樣本數（LO 5.5, Table 5.3, 95% 信賴水準）</strong>：母群 ≤ 100 建議全收；常用軟體為 <strong>G*Power</strong>。關鍵數值：<code>N=100 → n=80</code>、<code>N=500 → n=217</code>、<code>N=1,000 → n=278</code>、<code>N=10,000 → n=370</code>、<code>N≥100,000 → n=384</code>。當母群異質性高、需拆多子群、信賴區間要窄（±4% 比 ±8%）、預期效果小、採叢集抽樣或預期低回收率時，皆需更大樣本。</p>
+        </article>
+
+        <article id="ch5-qual" class="card">
+          <h3>5.4 質性研究 8 種抽樣方法（LO 5.6, Table 5.4｜Miles &amp; Huberman, 1994）</h3>
+          <p>目標為深度理解少數「訊息豐富個案（information-rich cases）」，多非隨機、可與量化結合為<strong>混合抽樣（Mixed sampling）</strong>：</p>
+          <ul>
+            <li><strong>最大變異（Maximum variation）</strong>：範圍最廣（諮商中心高、中、低自尊個案）。</li>
+            <li><strong>極端個案（Extreme case）</strong>：只取兩極（非常高與非常低自尊）。</li>
+            <li><strong>同質樣本（Homogeneous）</strong>：高度相似小群體（青少年女生節食焦點團體）。</li>
+            <li><strong>典型個案（Typical-case）</strong>：平均一般案例（無健保大學生訪談）。</li>
+            <li><strong>關鍵個案（Critical-case）</strong>：已知極具重要性的關鍵個案。</li>
+            <li><strong>負面／反例個案（Negative-case）</strong>：刻意找可能<span class="cloze" tabindex="0" role="button" aria-pressed="false">推翻自己理論</span>的個案，避免只找支持例。</li>
+            <li><strong>理論抽樣（Theoretical）</strong>：研究途中持續依誰最有助發展理論來選取。</li>
+            <li><strong>機會抽樣（Opportunistic）</strong>：研究進行中遇上合適案例順勢納入。</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- ==================== PART 2: CH 6 ==================== -->
+      <section id="part-2" class="unit-section page-break">
+        <div class="unit-banner u-ch6">
+          <div class="unit-tag">Part 2 · Chapter 6 (PDF P82–138)</div>
+          <h2>研究效度（Research Validity）</h2>
+          <p>衡量「研究推論的真實性」——從統計共變、建構操作、因果關係到跨情境類推四大關卡逐一檢驗。</p>
+        </div>
+
+        <!-- SVG Diagram 2: Shadish 4 Validities & Tradeoff -->
+        <div class="diagram-box">
+          <div class="diagram-title">圖解 2｜Shadish 四大研究效度檢驗鏈 &amp; 內外部效度權衡（Trade-off）</div>
+          <svg viewBox="0 0 840 220" role="img" aria-label="四大效度由統計結論、建構、內部到外部的檢驗鏈，以及實驗室高內部低外部與真實場域低內部高外部的反向權衡">
+            <defs>
+              <marker id="arrow-ch6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2B6852" />
+              </marker>
+            </defs>
+            <!-- Top Row: 4 Validities Chain -->
+            <rect x="16" y="16" width="182" height="84" rx="8" fill="#EEF6F2" stroke="#B8DACB" />
+            <text x="107" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B6852">1. 統計結論效度</text>
+            <text x="107" y="59" text-anchor="middle" font-size="10" fill="#1F1D1A">IV 與 DV 有沒有共變？</text>
+            <text x="107" y="77" text-anchor="middle" font-size="9.5" fill="#5B564E">樣本不足會威脅考驗力</text>
+
+            <line x1="198" y1="58" x2="220" y2="58" stroke="#2B6852" stroke-width="2" marker-end="url(#arrow-ch6)" />
+
+            <rect x="224" y="16" width="182" height="84" rx="8" fill="#EEF6F2" stroke="#B8DACB" />
+            <text x="315" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B6852">2. 建構效度</text>
+            <text x="315" y="59" text-anchor="middle" font-size="10" fill="#1F1D1A">操作代表目標建構嗎？</text>
+            <text x="315" y="77" text-anchor="middle" font-size="9.5" fill="#5B564E">需求特徵 / 聰明漢斯</text>
+
+            <line x1="406" y1="58" x2="428" y2="58" stroke="#2B6852" stroke-width="2" marker-end="url(#arrow-ch6)" />
+
+            <rect x="432" y="16" width="182" height="84" rx="8" fill="#2B6852" />
+            <text x="523" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">3. 內部效度（因果）</text>
+            <text x="523" y="59" text-anchor="middle" font-size="10" fill="#EEF6F2">是 IV 造成 DV 改變嗎？</text>
+            <text x="523" y="77" text-anchor="middle" font-size="9.5" fill="#EEF6F2">排除混淆與替代解釋</text>
+
+            <line x1="614" y1="58" x2="636" y2="58" stroke="#2B6852" stroke-width="2" marker-end="url(#arrow-ch6)" />
+
+            <rect x="640" y="16" width="184" height="84" rx="8" fill="#EEF6F2" stroke="#B8DACB" />
+            <text x="732" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B6852">4. 外部效度（類推）</text>
+            <text x="732" y="59" text-anchor="middle" font-size="10" fill="#1F1D1A">能推到人/境/時/法/果？</text>
+            <text x="732" y="77" text-anchor="middle" font-size="9.5" fill="#5B564E">常靠隨機抽樣與重複驗證</text>
+
+            <!-- Bottom: Tradeoff bar -->
+            <rect x="16" y="122" width="808" height="82" rx="8" fill="#FAF8F3" stroke="#E4DDD0" />
+            <text x="420" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#1F1D1A">內部效度 vs. 外部效度：常見反向權衡（Inverse Relationship）</text>
+
+            <rect x="38" y="160" width="235" height="32" rx="6" fill="#2B6852" />
+            <text x="155" y="180" text-anchor="middle" font-size="10.2" font-weight="700" fill="#FFFFFF">嚴格實驗室 → 高內部 / 低生態</text>
+
+            <line x1="286" y1="176" x2="554" y2="176" stroke="#C9BFA9" stroke-width="4" stroke-linecap="round" />
+            <circle cx="420" cy="176" r="6" fill="#8C6223" />
+            <text x="420" y="167" text-anchor="middle" font-size="9.5" fill="#5B564E">依研究目的決定優先順序</text>
+
+            <rect x="567" y="160" width="235" height="32" rx="6" fill="#8C6223" />
+            <text x="684" y="180" text-anchor="middle" font-size="10.2" font-weight="700" fill="#FFFFFF">多元現場調查 → 高外部 / 低內部</text>
+          </svg>
+        </div>
+
+        <article id="ch6-four" class="card">
+          <h3>6.1 統計結論效度與建構效度（LO 6.1–6.3）</h3>
+          <p><strong>統計結論效度（Statistical conclusion validity）</strong>：檢驗 IV 與 DV 是否<strong>共變（Covariation）</strong>（因果三大必要條件之首）並達統計顯著；<strong>受試者人數不足</strong>是常見威脅。</p>
+          <p id="ch6-construct"><strong>建構效度（Construct validity）13 項威脅（Table 6.2）</strong>：</p>
+          <ul>
+            <li><strong>操作與測量面</strong>：建構解釋不足、建構混淆（一操作代表多建構）、<strong>單一操作偏差（Mono-operation bias）</strong>、<strong>單一方法偏差（Mono-method bias）</strong>、建構與層級混淆（只測 3 劑量卻推論整種藥）、處置敏感因素結構。</li>
+            <li><strong>受試者面</strong>：反應性自我報告改變、受試者反應性（Kihlstrom, 1995：受試者不是被動機器）。常出現<span class="cloze" tabindex="0" role="button" aria-pressed="false">需求特徵（Demand characteristics）</span>與<strong>正向自我呈現（Positive self-presentation）</strong>。</li>
+            <li><strong>研究者面</strong>：<span class="cloze" tabindex="0" role="button" aria-pressed="false">研究者預期效應（Clever Hans 聰明漢斯）</span>——讀取主人細微肢體線索；<strong>Rosenthal（1966）</strong>三類研究者特質：(1) <strong>生物社會（Biosocial）</strong>（年齡、性別、種族、宗教）、(2) <strong>心理社會（Psychosocial）</strong>（焦慮、敵意、威權、溫暖、智力）、(3) <strong>情境因素（Situational）</strong>（先前接觸、經驗多寡、友善敵對）。</li>
+            <li><strong>情境與組間面</strong>：新奇與干擾效應、<strong>補償性均等化</strong>（替控制組補同樣福利）、<strong>補償性競爭</strong>（控制組不滿而負向反應）、<strong>處置擴散</strong>（組間處置互相外流）。</li>
+          </ul>
+        </article>
+
+        <article id="ch6-internal" class="card">
+          <h3>6.2 內部效度（Internal validity）與威脅總表（LO 6.4, Table 6.3, Fig. 6.2）</h3>
+          <p><strong>因果三要件</strong>：(1) 原因早於結果、(2) 兩者相關/共變、(3) <strong>無其他合理替代解釋</strong>（最難達成）。</p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-internal">
+            <table>
+              <caption id="cap-internal">單組設計與缺乏隨機分派之多組設計常見內部效度威脅</caption>
+              <thead>
+                <tr>
+                  <th scope="col">設計類型</th>
+                  <th scope="col">威脅名稱</th>
+                  <th scope="col">核心定義</th>
+                  <th scope="col">投影片實例／解法</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">單組</th>
+                  <td><strong>歷史（History）</strong></td>
+                  <td>後測前發生的外部事件影響 DV</td>
+                  <td>監獄憂鬱治療期間上其他課（Johnson &amp; Zlotnick, 2008）→ 加控制組</td>
+                </tr>
+                <tr>
+                  <th scope="row">單組</th>
+                  <td><strong>成熟（Maturation）</strong></td>
+                  <td>個體內部隨時間的身心變化（年齡、疲勞、飢餓）</td>
+                  <td>Head Start 學前方案進步可能是長大了 → 加控制組</td>
+                </tr>
+                <tr>
+                  <th scope="row">單組</th>
+                  <td><strong>工具（Instrumentation）</strong></td>
+                  <td>測量工具或<strong>評分者</strong>在前後測間改變</td>
+                  <td>觀察者疲勞或變熟練 → 用多位觀察者</td>
+                </tr>
+                <tr>
+                  <th scope="row">單組</th>
+                  <td><strong>測驗（Testing）</strong></td>
+                  <td>做過前測熟悉題目影響後測分數</td>
+                  <td>重寫同測驗變高分 → 加控制組</td>
+                </tr>
+                <tr>
+                  <th scope="row">單組</th>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">統計迴歸（Regression）</span></td>
+                  <td>選取極端高／低分者，後測自然往平均數移動</td>
+                  <td>高焦慮或低閱讀單組前後測 → 改用雙組設計</td>
+                </tr>
+                <tr>
+                  <th scope="row">多組</th>
+                  <td><strong>選擇（Selection）</strong></td>
+                  <td>不同分派方式造成各組事前不等值</td>
+                  <td>未隨機分派拿兩班直接比</td>
+                </tr>
+                <tr>
+                  <th scope="row">多組</th>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">差異性歷史（Differential history）</span></td>
+                  <td>僅一組經歷某外部事件，另一組沒有</td>
+                  <td>WIC 實驗組多領糧食券（Shadish &amp; Reis, 1984）→ 單加控制組<strong>無效</strong></td>
+                </tr>
+                <tr>
+                  <th scope="row">多組</th>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">差異性流失（Differential attrition）</span></td>
+                  <td>各組退出人員不同質，破壞原本等值</td>
+                  <td>同理心實驗組掉一半男、控制組掉一半女</td>
+                </tr>
+                <tr>
+                  <th scope="row">多組</th>
+                  <td><strong>累加與交互作用</strong></td>
+                  <td>兩項以上威脅合併作用（常與 Selection 結合）</td>
+                  <td>最佳解法：<strong>隨機分派（Random assignment）</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article id="ch6-external" class="card">
+          <h3>6.3 外部效度（External validity）5 大類型與內外權衡（LO 6.5–6.6）</h3>
+          <ul>
+            <li><strong>母群效度（Population validity）</strong>：推論至／橫跨目標母群的人（常靠重複驗證補足）。</li>
+            <li><strong>生態效度（Ecological validity）</strong>：推論至不同環境情境（實驗室最常被批評缺乏）。</li>
+            <li><strong>時間效度（Temporal validity）</strong>：跨年代（Rubin 等人 1974 vs. Karraker 等人 1995 性別刻板印象減弱）、<strong>季節變動</strong>（夏季少年犯罪增加）與<strong>週期變動</strong>（24 小時晝夜節律、景氣循環）。</li>
+            <li><strong>處置變異效度（Treatment variation）</strong>：不同執行者或變形（研究治療師 vs. 社區治療師）。</li>
+            <li><strong>結果效度（Outcome validity）</strong>：不同但相關的 DV（職訓提升「找到工作」卻未必提升「留住工作」）。</li>
+          </ul>
+          <div class="callout c-ch6">
+            <strong class="c-title">優先順序判斷（考題愛問）</strong>
+            想確定「因果關係」→ <strong>內部效度優先</strong>，外部效度後續靠重複驗證（Replication）；調查研究想描述母群特徵 → <strong>外部效度優先</strong>。
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== PART 3: CH 7 ==================== -->
+      <section id="part-3" class="unit-section page-break">
+        <div class="unit-banner u-ch7">
+          <div class="unit-tag">Part 3 · Chapter 7 (PDF P239–268)</div>
+          <h2>研究控制技術（Control Techniques in Research）</h2>
+          <p>以 Mill「差異法」為根基：控制事前組間等值，並統一事中處置待遇。</p>
+        </div>
+
+        <!-- SVG Diagram 3: Ch 7 Ideal Procedure + Control Map -->
+        <div class="diagram-box">
+          <div class="diagram-title">圖解 3｜理想雙隨機實驗流程（Fig. 7.1）&amp; 事前 vs. 事中控制地圖</div>
+          <svg viewBox="0 0 840 218" role="img" aria-label="母群透過隨機抽樣得到樣本，再透過隨機分派進入實驗組與控制組，並列出事前四種與事中三種控制技術">
+            <defs>
+              <marker id="arrow-ch7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2A4B7C" />
+              </marker>
+            </defs>
+            <!-- Top ideal flow -->
+            <rect x="20" y="18" width="135" height="58" rx="8" fill="#FAF8F3" stroke="#C9BFA9" />
+            <text x="87" y="44" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F1D1A">母群 Population</text>
+            <text x="87" y="61" text-anchor="middle" font-size="9.5" fill="#5B564E">欲推論的對象</text>
+
+            <line x1="155" y1="47" x2="262" y2="47" stroke="#2A4B7C" stroke-width="2" marker-end="url(#arrow-ch7)" />
+            <text x="208" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#9A4A2E">隨機抽樣</text>
+            <text x="208" y="62" text-anchor="middle" font-size="9" fill="#5B564E">外部效度</text>
+
+            <rect x="266" y="18" width="135" height="58" rx="8" fill="#EEF3FA" stroke="#BCCDE6" />
+            <text x="333" y="44" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2A4B7C">樣本 Sample</text>
+            <text x="333" y="61" text-anchor="middle" font-size="9.5" fill="#5B564E">代表性參與者</text>
+
+            <line x1="401" y1="47" x2="508" y2="47" stroke="#2A4B7C" stroke-width="2" marker-end="url(#arrow-ch7)" />
+            <text x="454" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#2A4B7C">隨機分派</text>
+            <text x="454" y="62" text-anchor="middle" font-size="9" fill="#5B564E">內部效度</text>
+
+            <rect x="512" y="12" width="148" height="32" rx="6" fill="#2A4B7C" />
+            <text x="586" y="32" text-anchor="middle" font-size="10.8" font-weight="700" fill="#FFFFFF">實驗組 Treatment</text>
+            <rect x="512" y="50" width="148" height="32" rx="6" fill="#FFFFFF" stroke="#2A4B7C" />
+            <text x="586" y="70" text-anchor="middle" font-size="10.8" font-weight="700" fill="#2A4B7C">控制組 Control</text>
+
+            <rect x="678" y="16" width="144" height="62" rx="8" fill="#FAF4E8" stroke="#E4D0AB" />
+            <text x="750" y="38" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8C6223">Mill 差異法</text>
+            <text x="750" y="55" text-anchor="middle" font-size="9.2" fill="#5B564E">僅 IV 不同 → 差異</text>
+            <text x="750" y="69" text-anchor="middle" font-size="9.2" fill="#5B564E">即歸因於該 IV</text>
+
+            <!-- Bottom two boxes -->
+            <rect x="20" y="106" width="390" height="96" rx="8" fill="#EEF3FA" stroke="#BCCDE6" />
+            <text x="215" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#2A4B7C">實驗開始前：讓各組一樣（4 大控制技術）</text>
+            <text x="32" y="152" font-size="10" fill="#1F1D1A">1. 隨機分派（最重要，如買保險）</text>
+            <text x="32" y="170" font-size="10" fill="#1F1D1A">2. 配對（固定變項 / 個別配對）</text>
+            <text x="206" y="152" font-size="10" fill="#1F1D1A">3. 納入設計 Blocking（看交互作用）</text>
+            <text x="206" y="170" font-size="10" fill="#1F1D1A">4. 統計控制（事後扣除，如 ANCOVA）</text>
+            <text x="215" y="191" text-anchor="middle" font-size="9.2" fill="#5B564E">Table 7.1：依報到分組 IQ 差 10.6 分 → 隨機分派後僅差 0.2 分</text>
+
+            <rect x="430" y="106" width="392" height="96" rx="8" fill="#EEF6F2" stroke="#B8DACB" />
+            <text x="626" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#2B6852">實驗進行中：讓待遇一樣（3 大控制技術）</text>
+            <text x="450" y="152" font-size="10.6" fill="#1F1D1A">1. 平衡法（Counterbalancing，處理順序/殘留）</text>
+            <text x="450" y="170" font-size="10.6" fill="#1F1D1A">2. 雙盲設計（Double-blind＋安慰劑）</text>
+            <text x="450" y="188" font-size="10.6" fill="#1F1D1A">3. 自動化（Automation，統一呈現與記錄）</text>
+          </svg>
+        </div>
+
+        <article id="ch7-before" class="card">
+          <h3>7.1 實驗開始前：4 大控制技術（LO 7.1–7.5）</h3>
+          <p><strong>John Stuart Mill（1806–1873）差異法（Method of Difference）</strong>：若各組在除了某一個變項之外的所有變項上皆相等，那麼唯一不同的變項就是造成組間差異的原因。</p>
+          <ol>
+            <li><strong>隨機分派（Random Assignment）</strong>：最核心的控制法，機率性平衡<strong>已知與未知</strong>的干擾變項；Cochran &amp; Cox（1957）比喻如同「<strong>保險（insurance）</strong>」。Table 7.1 顯示依報到順序分組會讓兩組平均 IQ 相差 <strong>10.6 分</strong>（106.1 vs. 116.7）；隨機分派後降為 <strong>111.5 vs. 111.3（僅差 0.2 分）</strong>。</li>
+            <li><strong>配對（Matching）</strong>：分為<strong>固定變項（Holding constant, Fig. 7.2）</strong>（如全選男性，但限縮推論）與<strong>個別配對（Individual matching）</strong>（常用於無隨機分派的準實驗；變項越多越難找配對，應選<strong>彼此相關低、與 DV 相關高</strong>的變項）。</li>
+            <li><strong>將干擾變項納入實驗設計（Building into Design / Blocking, Fig. 7.4）</strong>：直接當作另一個 IV，最大優點是可偵測<span class="cloze" tabindex="0" role="button" aria-pressed="false">交互作用（Interaction）</span>（例：發現治療對男性有效、對女性無效）。</li>
+            <li><strong>統計控制（Statistical Control）</strong>：於資料分析階段扣除「已測量」干擾變項影響（準實驗／非實驗尤重）。</li>
+          </ol>
+        </article>
+
+        <article id="ch7-during" class="card">
+          <h3>7.2 實驗進行中與事後查核（LO 7.6–7.10）</h3>
+          <ul>
+            <li><strong>平衡法（Counterbalancing）</strong>：用於<strong>重複測量／受試者內設計</strong>以控制順序與殘留效應：
+              <ul>
+                <li><strong>隨機平衡法</strong>：每人隨機分配不同處置順序。</li>
+                <li><span class="cloze" tabindex="0" role="button" aria-pressed="false">不完全平衡法（Incomplete）</span>：偶數條件首列公式 <code>1, 2, n, 3, (n−1), 4...</code>，後續加 1（4 條件首列 <strong>A B D C</strong>；6 條件首列 <strong>A B F C E D</strong>）。限制：難消除<strong>差異性殘留效應</strong>（如 A→B 殘留 4 單位，A→C 僅 2 單位）。</li>
+              </ul>
+            </li>
+            <li><strong>雙盲技術（Double-Blind）</strong>：研究者與受試者都不知道分派結果（例：<strong>阿斯巴甜 aspartame</strong> vs. 安慰劑實驗），同時降低研究者預期效應與受試者反應性。</li>
+            <li><strong>自動化（Automation）</strong>：電腦/錄音統一呈現指導語與記錄反應 → 降低研究者特質/預期影響、提升標準化、減少登錄錯誤。</li>
+            <li><strong>控制技術有效嗎？（LO 7.10）</strong>答案是 <strong>Yes and no（非 100% 有效）</strong>。可用<strong>回溯性口頭報告（Retrospective verbal reports / 事後詢問）</strong>—缺點是可能忘記當時想法—或<strong>同步探詢／放聲思考（Think-aloud）</strong>—缺點是邊說邊做會改變受試者表現與 DV（Wilson, 1994）。</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- ==================== PART 4: CH 17 & LAB 2 ==================== -->
+      <section id="part-4" class="unit-section page-break">
+        <div class="unit-banner u-ch17">
+          <div class="unit-tag">Part 4 · Chapter 17 &amp; 實作二 (PDF P139–238, 269–278)</div>
+          <h2>APA 研究報告撰寫、投稿審查與論文解剖</h2>
+          <p>滿足「可重製性標準」，注意本教材依 APA 第 6 版（2010 Manual）授課的考試細節。</p>
+        </div>
+
+        <!-- SVG Diagram 4: APA Manuscript Order -->
+        <div class="diagram-box">
+          <div class="diagram-title">圖解 4｜APA 第 6 版手稿標準頁序（含實作二中文手稿提醒）</div>
+          <svg viewBox="0 0 840 132" role="img" aria-label="APA 手稿從標題頁、摘要頁、本文四節、參考文獻、註腳、表格到圖片的標準頁序">
+            <defs>
+              <marker id="arrow-17" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#3E5C5E" />
+              </marker>
+            </defs>
+            <rect x="12" y="18" width="100" height="72" rx="6" fill="#3E5C5E" />
+            <text x="62" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">P1 標題頁</text>
+            <text x="62" y="57" text-anchor="middle" font-size="9" fill="#EFF5F5">Running head</text>
+            <text x="62" y="72" text-anchor="middle" font-size="9" fill="#EFF5F5">標題≤12字/作者</text>
+            <line x1="112" y1="54" x2="128" y2="54" stroke="#3E5C5E" stroke-width="1.8" marker-end="url(#arrow-17)" />
+
+            <rect x="131" y="18" width="96" height="72" rx="6" fill="#EFF5F5" stroke="#BDCECF" />
+            <text x="179" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3E5C5E">P2 摘要頁</text>
+            <text x="179" y="57" text-anchor="middle" font-size="9" fill="#1F1D1A">單段不縮排</text>
+            <text x="179" y="72" text-anchor="middle" font-size="9" fill="#5B564E">150–250 字</text>
+            <line x1="227" y1="54" x2="243" y2="54" stroke="#3E5C5E" stroke-width="1.8" marker-end="url(#arrow-17)" />
+
+            <rect x="246" y="18" width="188" height="72" rx="6" fill="#FFFFFF" stroke="#3E5C5E" stroke-width="1.5" />
+            <text x="340" y="38" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3E5C5E">P3 起 正文（連續頁）</text>
+            <text x="340" y="56" text-anchor="middle" font-size="9.2" fill="#1F1D1A">Intro(寫論文標題) → Method</text>
+            <text x="340" y="72" text-anchor="middle" font-size="9.2" fill="#1F1D1A">→ Results → Discussion</text>
+            <line x1="434" y1="54" x2="450" y2="54" stroke="#3E5C5E" stroke-width="1.8" marker-end="url(#arrow-17)" />
+
+            <rect x="453" y="18" width="94" height="72" rx="6" fill="#EFF5F5" stroke="#BDCECF" />
+            <text x="500" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3E5C5E">參考文獻</text>
+            <text x="500" y="57" text-anchor="middle" font-size="9" fill="#1F1D1A">另起新頁</text>
+            <text x="500" y="72" text-anchor="middle" font-size="9" fill="#5B564E">懸掛縮排</text>
+            <line x1="547" y1="54" x2="563" y2="54" stroke="#3E5C5E" stroke-width="1.8" marker-end="url(#arrow-17)" />
+
+            <rect x="566" y="18" width="82" height="72" rx="6" fill="#EFF5F5" stroke="#BDCECF" />
+            <text x="607" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3E5C5E">註腳</text>
+            <text x="607" y="57" text-anchor="middle" font-size="9" fill="#1F1D1A">另頁或頁底</text>
+            <text x="607" y="72" text-anchor="middle" font-size="9" fill="#5B564E">上標編號</text>
+            <line x1="648" y1="54" x2="664" y2="54" stroke="#3E5C5E" stroke-width="1.8" marker-end="url(#arrow-17)" />
+
+            <rect x="667" y="18" width="76" height="72" rx="6" fill="#EFF5F5" stroke="#BDCECF" />
+            <text x="705" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3E5C5E">表格</text>
+            <text x="705" y="57" text-anchor="middle" font-size="9" fill="#1F1D1A">另起新頁</text>
+            <text x="705" y="72" text-anchor="middle" font-size="9" fill="#5B564E">無垂直線</text>
+            <line x1="743" y1="54" x2="759" y2="54" stroke="#3E5C5E" stroke-width="1.8" marker-end="url(#arrow-17)" />
+
+            <rect x="762" y="18" width="66" height="72" rx="6" fill="#EFF5F5" stroke="#BDCECF" />
+            <text x="795" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3E5C5E">圖片</text>
+            <text x="795" y="57" text-anchor="middle" font-size="9" fill="#1F1D1A">另起新頁</text>
+            <text x="795" y="72" text-anchor="middle" font-size="9" fill="#5B564E">8–14 pt</text>
+
+            <text x="420" y="114" text-anchor="middle" font-size="9.8" fill="#5B564E">全域規格：Times New Roman 12 pt・雙倍行距・邊界 ≥ 1 inch・左對齊右側參差・每頁右上角頁碼（中文稿另附英文摘要頁）</text>
+          </svg>
+        </div>
+
+        <article id="ch17-order" class="card">
+          <h3>17.1 手稿各節內容必寫重點（LO 17.1）</h3>
+          <ul>
+            <li><strong>APA &amp; APS 期刊</strong>：心理學最頂尖期刊，<strong>接受率僅約 15%</strong>（APA 含 58 本期刊＋1 雜誌）。</li>
+            <li><strong>Page 1 標題頁</strong>：Running head（全大寫、≤ 50 字元）、標題（<strong>≤ 12 字</strong>）、作者名（依貢獻排、<strong>省略職稱學位</strong>）、所屬機構、Author Note（4 段：系所／異動／補助致謝／通訊窗口）。</li>
+            <li><strong>Page 2 摘要（Abstract）</strong>：單一段落、<strong>首行不縮排</strong>、150–250 字（中文稿另附英文摘要）。</li>
+            <li><strong>Introduction</strong>：頂端置中寫<strong>論文標題（不可寫 "Introduction"）</strong>，漏斗狀由廣到窄，末段陳述目的與假設。</li>
+            <li><strong>Method</strong>：滿足<span class="cloze" tabindex="0" role="button" aria-pressed="false">可重製性標準（Criterion of replication）</span>，含 <strong>Participants</strong>、<strong>Apparatus/Materials/Instruments</strong>、<strong>Procedure</strong>。</li>
+            <li><strong>Results</strong>：報告描述統計、檢定值、自由度、精確 <em>p</em>、效果量、信賴區間。<strong>禁放</strong>：個別原始資料（單一個案研究除外）與統計公式。</li>
+            <li><strong>Discussion</strong>：首句交代假設是否獲支持 → 整合前人 → 討論潛在偏差、內部效度威脅與重大限制 → 貢獻與意涵。</li>
+          </ul>
+        </article>
+
+        <article id="ch17-style" class="card">
+          <h3>17.2 編輯與寫作風格高頻考點（LO 17.2）</h3>
+          <div class="grid-2">
+            <div class="mini-box">
+              <h4>偏見語言、引述與數字</h4>
+              <ul>
+                <li><strong>三大原則</strong>：明確性（Specificity）、標籤敏感度（<strong>person-first</strong>：<code>individuals with depression</code> 不用 depressives；不用 normal）、主動語態承認參與。</li>
+                <li><strong>引述</strong>：4 字以上加引號頁碼；<strong>&lt; 40 字</strong>句內雙引號；<strong>≥ 40 字</strong>獨立縮排區塊<strong>不加引號</strong>。</li>
+                <li><strong>數字</strong>：句首與 10 以下拼英文；10 以上及日期/時間/年齡用阿拉伯數字；單位用公制。</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h4>縮寫、引用、圖表與 DOI</h4>
+              <ul>
+                <li>拉丁縮寫（<code>e.g.</code>, <code>i.e.</code>）限括號內（<code>et al.</code> 例外）。</li>
+                <li>秒寫 <code>s</code>；<span class="cloze" tabindex="0" role="button" aria-pressed="false">day, week, month, year 絕不縮寫</span>！</li>
+                <li><strong>表格</strong>：消除所有垂直線；註腳順序 <strong>一般 → 特定 → 機率</strong>；禁寫 "above table"。</li>
+                <li><strong>引用</strong>：3–5 位作者首次全列、後續 <code>et al.</code>；6+ 位一律 <code>et al.</code>；有 DOI 必附。</li>
+              </ul>
+            </div>
+          </div>
+          <p><strong>五層標題（Levels of Headings｜不可加編號）</strong>：<strong>L1</strong> 粗體置中大小寫混排 → <strong>L2</strong> 粗體靠左大小寫混排 → <strong>L3</strong> 粗體縮排小寫句點. → <strong>L4</strong> <em>粗斜體縮排小寫句點.</em> → <strong>L5</strong> <em>斜體縮排小寫句點.</em>（L3–L5 內文接同行）。</p>
+        </article>
+
+        <article id="ch17-submit" class="card">
+          <h3>17.3 投稿審查、研討會發表與實作二（LO 17.3–17.4）</h3>
+          <ul>
+            <li><strong>審查流程</strong>：同儕試讀 → 選期刊（確認未一稿多投）→ 主編編號派審 → 決定：極少直接接受、最常見<span class="cloze" tabindex="0" role="button" aria-pressed="false">有條件接受／修改後再審（Provisional acceptance）</span>、或退稿 → 簽版權轉讓書與作者認證書 → 編輯潤飾後 <strong>48 小時內</strong>回覆校樣；印出約 <strong>4–6 個月</strong>。</li>
+            <li><strong>口頭報告（Oral）</strong>：15 分鐘（<strong>12 分報告＋3 分提問</strong>），切忌照稿唸，須講清四大問題：<strong>What / Why / How / Findings &amp; Implications</strong>。</li>
+            <li><strong>海報發表（Poster）</strong>：停留約 1 小時並帶書面報告供索取；字體須在<span class="cloze" tabindex="0" role="button" aria-pressed="false">約 10 英尺（10 feet）外清晰可讀（≥ 24 pt）</span>、文字精簡多用圖表。</li>
+            <li><strong>實作二作業檢核</strong>：用 <strong>PsycINFO</strong> 找實徵研究 → 翻譯成中文並以 APA 手稿仿作 → <strong>首頁寫明研究類型</strong> → 附原文繳交（範例：林慧麗等，2006）。</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- ==================== PART 5: 20 Q&A ==================== -->
+      <section id="part-5" class="unit-section page-break">
+        <div class="unit-banner u-synth">
+          <div class="unit-tag">Part 5 · Exam Practice Bank (20 Questions)</div>
+          <h2>期末高頻實戰題庫（10 簡答＋10 情境申論）</h2>
+          <p>涵蓋名詞解釋、效度診斷、實驗設計、APA 挑錯與跨章節綜合申論。先遮起來想過再展開對答案。</p>
+        </div>
+
+        <div id="qa-short" class="qa-header-bar"><h3>A. 高頻名詞解釋與簡答題（10 題）</h3></div>
+        <div class="accordion">
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ch5">Ch 5</span><span>簡答 1｜請說明 Stevens（1946）四大測量尺度（NOIR）的遞進特性，並各舉兩例。</span></summary>
+            <div class="qa-body"><p>由低至高依序累積：(1) <strong>Nominal 名義</strong>：僅分類命名（性別、實驗組/控制組）；(2) <strong>Ordinal 次序</strong>：＋排序但間距未知（名次、社經地位低中高）；(3) <strong>Interval 等距</strong>：＋等距但無絕對零點（°C、IQ、年份）；(4) <strong>Ratio 比率</strong>：＋絕對零點，完全量化（反應時間、身高、體重、年收入、K）。</p></div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ch5">Ch 5</span><span>簡答 2｜信度與效度的關係為何？多向度量表該如何報告內部一致性信度？</span></summary>
+            <div class="qa-body"><p>信度看一致性與穩定性（通常 ≥ .70），效度看推論與測量是否準確。<strong>要有效度必先有一定信度，但高信度不足以保證有效度</strong>。內部一致性只施測一次，常用 Cronbach's alpha；若是<strong>多向度量表（如含 5 個建構）</strong>，必須<strong>分別報告每個向度的 α 係數</strong>（共 5 個）。</p></div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ch5">Ch 5</span><span>簡答 3｜比較同時、預測、聚斂、區辨與已知群體效度五種證據。</span></summary>
+            <div class="qa-body"><p><strong>同時效度</strong>：與「同時期」已知效標相關；<strong>預測效度</strong>：預測「未來」效標表現；<strong>聚斂效度</strong>：與測「相同建構」的獨立量表高度相關；<strong>區辨效度</strong>：與測「不同建構」量表不相關；<strong>已知群體效度</strong>：已知有差異的群體得分確實不同（如心理系大四知識測驗高於大一）。</p></div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ch5">Ch 5</span><span>簡答 4｜比較分層抽樣（比例 vs. 非比例）、叢集抽樣（一 vs. 二階段）及系統抽樣週期性風險。</span></summary>
+            <div class="qa-body"><p>分層將母群切互斥群體再各層抽樣：比例同母群（EPSEM），非比例過量抽小群體（非 EPSEM）。叢集抽集體單位：一階段抽中班級全收，二階段抽中班級再隨機抽部分人。<strong>週期性（Periodicity）</strong>是指抽樣架構有循環規律且長度等於間隔 k（如多班依成績排好串接），會造成嚴重抽樣偏差。</p></div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ch5">Ch 5/7</span><span>簡答 5｜區分「隨機抽樣」與「隨機分派」的目的與各自對應的效度。</span></summary>
+            <div class="qa-body"><p><strong>隨機抽樣（Random Selection）</strong>從母群隨機選樣本，目的是取得<strong>代表性樣本</strong>以推論回母群（支撐<strong>外部效度</strong>，調查研究尤重）；<strong>隨機分派（Random Assignment）</strong>將既有樣本隨機分入各組，目的是產生<strong>機率等值組別</strong>排除混淆（支撐<strong>內部效度</strong>，實驗法建立因果的核心）。</p></div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ch6">Ch 6</span><span>簡答 6｜列出 Shadish 等人（2002）量化研究的四大效度與核心問題。</span></summary>
+            <div class="qa-body"><p>(1) <strong>統計結論效度</strong>：IV 與 DV 是否共變？(2) <strong>建構效度</strong>：操作定義是否代表高階建構？(3) <strong>內部效度</strong>：IV 與 DV 是否具因果關係？(4) <strong>外部效度</strong>：結果能否類推至其他人、情境、處置、測量變項與時間？</p></div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ch6">Ch 6</span><span>簡答 7｜以聰明漢斯（Clever Hans）說明研究者預期效應，並舉出 Rosenthal 三類特質。</span></summary>
+            <div class="qa-body"><p>聰明漢斯其實是無意識讀取主人肢體線索答題，展現了研究者預期如何無意間誘導受試者反應而威脅建構效度。Rosenthal（1966）三類研究者特質：<strong>生物社會</strong>（年齡/性別/種族/宗教）、<strong>心理社會</strong>（焦慮/敵意/溫暖/權威/智力）、<strong>情境因素</strong>（先前接觸/經驗/友善或敵對）。</p></div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ch7">Ch 7</span><span>簡答 8｜說明 Mill「差異法」與「納入實驗設計（Blocking）」的最大優勢。</span></summary>
+            <div class="qa-body"><p><strong>差異法</strong>：若各組除了某一個變項外其餘全相等，則該變項即為差異原因。<strong>將干擾變項納入設計（Blocking）</strong>除了控制混淆外，最大優勢是能檢驗該變項自身效果及其與主要 IV 的<strong>交互作用（Interaction）</strong>（如治療對男女效果不同）。</p></div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ch17">Ch 17</span><span>簡答 9｜寫出 APA 6th 手稿頁序，並說明 Intro 標題、縮寫與表格框線三大規定。</span></summary>
+            <div class="qa-body"><p>頁序：P1 標題頁 → P2 摘要 → P3 起正文（Intro → Method → Results → Discussion）→ References → Footnotes → Tables → Figures。三大規定：(1) Intro 頂端寫<strong>論文標題</strong>（不寫 Introduction）；(2) <strong>day/week/month/year 絕不縮寫</strong>、秒寫 <code>s</code>；(3) 表格<strong>刪除所有垂直線</strong>，註腳順序為一般 → 特定 → 機率。</p></div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ch17">Ch 17</span><span>簡答 10｜研討會口頭報告必講哪四件事？海報發表在距離與準備上有何建議？</span></summary>
+            <div class="qa-body"><p><strong>口頭報告</strong>（12 分報告＋3 分提問，勿照稿唸）：(1) What was studied、(2) Why you studied、(3) How it was studied、(4) What was found and implications。<strong>海報發表</strong>：須於 <strong>約 10 英尺（≥ 24 pt）</strong>外清晰可讀、精簡多圖表，停留約 1 小時並準備多份書面完整報告供索取。</p></div>
+          </details>
+        </div>
+
+        <div id="qa-essay" class="qa-header-bar"><h3>B. 實驗情境判斷與申論應用題（10 題）</h3></div>
+        <div class="accordion">
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ch6">效度診斷</span><span>申論 1｜挑焦慮最高前 20 人做單組冥想課，8 週後換成更熟練訪談員後測，期間剛好取消期末考。指出至少 4 項內部效度威脅與改進法。</span></summary>
+            <div class="qa-body"><p>五大威脅：(1) <strong>統計迴歸</strong>（挑極端高焦慮者自然向平均回落）；(2) <strong>歷史</strong>（期間「取消期末考」事件）；(3) <strong>工具</strong>（訪談員變熟練，測量過程改變）；(4) <strong>測驗</strong>（前測敏感化與熟悉感）；(5) <strong>成熟</strong>（8 週內自行適應）。<strong>改進</strong>：加入控制組並<strong>隨機分派</strong>，使用標準化工具與多位雙盲評分者。</p></div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ch6">多組陷阱</span><span>申論 2｜同理心實驗原本男女各半且隨機分組，但實驗組走掉一半男生、控制組走掉一半女生，結果實驗組顯著較高。診斷威脅並比較差異性歷史。</span></summary>
+            <div class="qa-body"><p>此為<strong>差異性流失（Differential attrition）</strong>。因女性平均同理心較高，實驗組女生比例大增導致「性別」變成混淆變項。與<strong>差異性歷史</strong>（如 WIC 實驗組多領糧食券）的共同點是：兩者都會摧毀組間等值性，且<strong>單加控制組都無法解決</strong>；差別在於前者來自「各組退出人員不同質」，後者來自「各組遭遇不同外部事件」。</p></div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ch6">雙盲控制</span><span>申論 3｜研究者深信新記憶 App 有效並熱切鼓勵實驗組，控制組被告知只是對照什麼都不用做。診斷建構效度威脅並提出控制法。</span></summary>
+            <div class="qa-body"><p>威脅含：<strong>研究者預期效應</strong>（無意暗示）、<strong>需求特徵與受試者反應性</strong>（猜測目的正向呈現）、<strong>補償性競爭</strong>（控制組不滿消極）、<strong>新奇效應</strong>。控制法：採<strong>雙盲設計（Double-blind）</strong>搭配安慰劑 App（兩組對處置的知覺一致、助理不知組別）並輔以<strong>自動化（Automation）</strong>統一指導語與計分。</p></div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ch6">權衡申論</span><span>申論 4｜為何實驗室研究常高內部、低外部效度？列出外部效度 5 大類型與權衡原則。</span></summary>
+            <div class="qa-body"><p>實驗室嚴控環境與同質樣本排除替代解釋（高內部），卻限縮跨人、情境與時間的類推力（低外部）。五類外部效度：<strong>母群</strong>（人）、<strong>生態</strong>（情境）、<strong>時間</strong>（跨年代/季節/週期，如 Rubin 1974 vs. Karraker 1995）、<strong>處置變異</strong>（療法執行者差異）、<strong>結果</strong>（找到工作 vs. 留住工作）。<strong>原則</strong>：確定因果時內部效度優先，外部效度靠重複驗證累積；調查研究描述母群時外部效度優先。</p></div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ch7">平衡法</span><span>申論 5｜測 4 種字體對閱讀速度影響的受試者內設計，為何不能全員 A→B→C→D？寫出不完全平衡法序列並說明限制。</span></summary>
+            <div class="qa-body"><p>全員固定順序會把字體效果與<strong>順序／疲勞／練習效應</strong>及<strong>殘留效應</strong>混淆。依偶數條件不完全平衡法公式 <code>1, 2, n, 3</code>，4 條件首列為 <strong>A B D C</strong>，後續逐一加 1 得 <code>B C A D</code>、<code>C D B A</code>、<code>D A C B</code>。<strong>限制</strong>：無法消除<strong>差異性殘留效應</strong>（如 A→B 殘留 4 單位，A→C 僅 2 單位）。</p></div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ch5">抽樣實作</span><span>申論 6｜調查全台大專生 AI 使用現況與男女差異，比較簡單隨機、比例分層、非比例分層、二階段叢集與滾雪球抽樣。</span></summary>
+            <div class="qa-body"><p>(1) <strong>簡單隨機</strong>（EPSEM）：最公正但缺百萬人完整名單；(2) <strong>比例分層</strong>（EPSEM）：依性別/校別同比例抽，效率最優；(3) <strong>非比例分層</strong>（非 EPSEM）：僅利過量抽樣極小群體，不可直接平均代表母群；(4) <strong>二階段叢集</strong>（大小近時 EPSEM）：先抽 30 校再每校抽 20 人，成本最低但需較大樣本；(5) <strong>滾雪球</strong>（非隨機）：僅適合隱藏母群，不適用本題。依 Table 5.3（N ≥ 100,000），建議樣本數約 <strong>384 人</strong>。</p></div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ch7">隨機保險</span><span>申論 7｜為何說隨機分派像「保險」？以 Table 7.1 IQ 例說明，並比較準實驗缺乏隨機分派時的替代法。</span></summary>
+            <div class="qa-body"><p>Cochran &amp; Cox（1957）指其能機率性防範未知與已知干擾變項。Table 7.1 依報到分組導致平均 IQ <strong>106.1 vs. 116.7（差 10.6 分）</strong>成嚴重混淆；隨機分派後僅 <strong>111.5 vs. 111.3（差 0.2 分）</strong>。準實驗無法隨機分派時可改採：<strong>配對（選彼此低相關但與 DV 高相關變項）</strong>、<strong>納入設計（Blocking）</strong>，或<strong>統計控制（ANCOVA 等）</strong>。</p></div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-synth">綜合設計</span><span>申論 8｜請從 Ch 5、6、7、17 規劃一個「咖啡因對短期記憶之影響」實驗。</span></summary>
+            <div class="qa-body"><p>(1) <strong>Ch 5 測量抽樣</strong>：IV（200 mg 咖啡因 vs. 安慰劑，<strong>Nominal</strong>）、DV（回憶字數/反應時間，<strong>Ratio</strong>，具信效度 ≥ .70）；G*Power 估樣本數，以便利樣本搭配<strong>隨機分派</strong>建立組間等值。(2) <strong>Ch 7 控制</strong>：<strong>雙盲＋安慰劑</strong>消預期效應、<strong>自動化</strong>電腦統一呈現與計時。(3) <strong>Ch 6 權衡</strong>：高內部效度但可能犧牲生態效度（真實邊喝邊聊天讀書），須重複驗證。(4) <strong>Ch 17 報告</strong>：Method 滿足重製標準；Results 報告 M、SD、t、df、精確 p、d 與 95% CI。</p></div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ch17">APA 挑錯</span><span>申論 9｜抓出並更正 6 處 APA 6th 錯誤：(1) 標題 18 字 (2) 開頭寫 Introduction (3) 5 participants waited 20 sec and returned 1 wk later (4) (Mills, 2013; Doe, 2015) (5) the depressives vs. normal people (6) 表格含垂直線且寫 above table。</span></summary>
+            <div class="qa-body"><ol><li>標題應精簡至 <strong>≤ 12 字</strong>。</li><li>正文首頁頂端寫<strong>論文標題</strong>，禁寫 "Introduction"。</li><li>改為 <code>Five participants waited 20 s and returned 1 week later.</code>（句首&amp;10下拼字、秒寫 s、week 禁縮寫）。</li><li>不同作者依字母序：<code>(Doe, 2015; Mills, 2013)</code>。</li><li>人優先語言：<code>individuals with depression compared with nondepressed individuals</code>。</li><li>移除所有垂直線，改寫明確編號如 <code>Table 1</code>。</li></ol></div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-synth">審查與重製</span><span>申論 10｜說明論文從初稿到見刊的審查流程，以及為何「可重製性標準」仰賴 Ch 5–7 紀錄。</span></summary>
+            <div class="qa-body"><p><strong>流程</strong>：同儕試讀 → 選期刊（APA/APS 接受率約 15%）→ 編輯編號派審 → 決定（極少直接接受、最常見<strong>修改後再審</strong>、或退稿）→ 簽版權轉讓與作者認證書 → 潤飾後 <strong>48 小時內</strong>回覆校樣 → 約 4–6 個月見刊。<strong>關聯</strong>：要讓他人能重做實驗，Method 必須公開 Ch 5 操作定義、信效度證據與樣本數來源，以及 Ch 7 的分派、盲法、平衡與自動化程序；Discussion 則須誠實揭露 Ch 6 的效度限制。</p></div>
+          </details>
+        </div>
+      </section>
+
+      <footer class="doc-footer">
+        <span>心理實驗法期末複習講義｜完整涵蓋 Ch 5、Ch 6、Ch 7、Ch 17 與實作二（共 20 題實戰題庫）</span>
+        <span>建議列印尺寸：A4（已內建分頁、取消遮罩與自動展開全部擬答）</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const body = document.body;
+      const maskBtn = document.getElementById("btn-toggle-mask");
+      const qaBtn = document.getElementById("btn-toggle-all-qa");
+      const printBtn = document.getElementById("btn-print");
+      const allDetails = Array.from(document.querySelectorAll(".qa-item"));
+      const clozeItems = Array.from(document.querySelectorAll(".cloze"));
+
+      if (maskBtn) {
+        maskBtn.addEventListener("click", function () {
+          const active = body.classList.toggle("mask-active");
+          maskBtn.setAttribute("aria-pressed", String(active));
+          maskBtn.textContent = active ? "關閉背誦遮罩" : "開啟背誦遮罩";
+          if (!active) {
+            clozeItems.forEach(function (el) {
+              el.classList.remove("revealed");
+              el.setAttribute("aria-pressed", "false");
+            });
+          }
+        });
+      }
+
+      function toggleCloze(el) {
+        if (!body.classList.contains("mask-active")) return;
+        const isRev = el.classList.toggle("revealed");
+        el.setAttribute("aria-pressed", String(isRev));
+      }
+
+      clozeItems.forEach(function (el) {
+        el.addEventListener("click", function () { toggleCloze(el); });
+        el.addEventListener("keydown", function (e) {
+          if ((e.key === "Enter" || e.key === " ") && body.classList.contains("mask-active")) {
+            e.preventDefault();
+            toggleCloze(el);
+          }
+        });
+      });
+
+      function syncQaButtonState() {
+        if (!qaBtn || allDetails.length === 0) return;
+        const allOpen = allDetails.every(function (d) { return d.open; });
+        qaBtn.setAttribute("aria-expanded", String(allOpen));
+        qaBtn.textContent = allOpen ? "收合全部擬答" : "展開全部擬答";
+      }
+
+      if (qaBtn) {
+        qaBtn.addEventListener("click", function () {
+          const expand = qaBtn.getAttribute("aria-expanded") !== "true";
+          allDetails.forEach(function (d) { d.open = expand; });
+          syncQaButtonState();
+        });
+      }
+      allDetails.forEach(function (d) { d.addEventListener("toggle", syncQaButtonState); });
+
+      let prePrintStates = null;
+      function prepareForPrint() {
+        prePrintStates = allDetails.map(function (d) { return d.open; });
+        allDetails.forEach(function (d) { d.open = true; });
+      }
+      function restoreAfterPrint() {
+        if (prePrintStates) {
+          allDetails.forEach(function (d, idx) { d.open = prePrintStates[idx]; });
+          prePrintStates = null;
+          syncQaButtonState();
+        }
+      }
+      window.addEventListener("beforeprint", prepareForPrint);
+      window.addEventListener("afterprint", restoreAfterPrint);
+      if (printBtn) {
+        printBtn.addEventListener("click", function () {
+          prepareForPrint();
+          window.print();
+          setTimeout(restoreAfterPrint, 800);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
